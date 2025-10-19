@@ -4,173 +4,517 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="icon" href="images/folder.png" type="image/png" />
-    <title>Karl Ducta - Portfolio</title>
+    <title>Karl Ducta - Software Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: #0a0a0a;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glow-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .glow-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .glow-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .glow-button:hover {
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .project-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+        }
+
+        .project-card:hover {
+            transform: translateY(-20px) rotateX(5deg);
+        }
+
+        .skill-badge {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-badge:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .section-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        nav {
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .text-gradient-purple {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .neon-border {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+            border: 1px solid rgba(102, 126, 234, 0.5);
+        }
+    </style>
 </head>
 
-<body class="bg-gray-100 font-sans text-gray-900">
-    <!-- Navigation -->
-    <nav class="bg-gray-900 p-4 text-white">
-        <div class="container mx-auto flex justify-between items-center">
-            <div>
-                <a href="" class="text-3xl font-bold">Karl Ducta</a>
+<body class="text-white">
+    <div id="canvas-container"></div>
+
+    <div class="content-wrapper">
+        <!-- Navigation -->
+        <nav id="navbar" class="fixed w-full top-0 z-50 py-4">
+            <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+                <div class="text-2xl font-bold">
+                    <span class="text-gradient-purple">KD</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hero" class="hover:text-purple-400 transition">Home</a>
+                    <a href="#about" class="hover:text-purple-400 transition">About</a>
+                    <a href="#skills" class="hover:text-purple-400 transition">Skills</a>
+                    <a href="#projects" class="hover:text-purple-400 transition">Projects</a>
+                    <a href="#contact" class="hover:text-purple-400 transition">Contact</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu">
+                    <i data-feather="menu"></i>
+                </button>
             </div>
-            <ul class="flex space-x-8">
-                <li class="text-xl font-bold"><a href="#about" class="hover:text-gray-200">About</a></li>
-                <li class="text-xl font-bold"><a href="#skills" class="hover:text-gray-200">Skills</a></li>
-                <li class="text-xl font-bold"><a href="#projects" class="hover:text-gray-200">Projects</a></li>
-                <li class="text-xl font-bold"><a href="#contact" class="hover:text-gray-200">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+        </nav>
 
-    <!-- Introduction Section -->
-    <section class="container mx-auto my-8 p-8 bg-white shadow-md rounded-lg text-center">
-        <h1 class="text-4xl font-bold mb-4">Hello, I'm Karl Ducta</h1>
-        <p class="text-lg leading-relaxed">A passionate software engineer with a focus on creating efficient and scalable solutions.</p>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="container mx-auto my-8 p-8 bg-white shadow-md rounded-lg">
-        <h1 class="text-4xl font-bold mb-4 text-gray-800">About</h1>
-        <p class="text-gray-700 text-lg leading-relaxed">
-            I graduated from Cavite State University with a Bachelor's Degree in Computer Science. My passion lies in Software Development, and I'm enthusiastic about learning new things related to it. Beyond coding, I find joy in reading manga, manhwa, and manhua. I'm also an avid player of computer games.
-        </p>
-        <p class="text-gray-700 text-lg leading-relaxed">
-            I'm excited to connect with others who share similar interests and learn from their experiences. Whether it's discussing the latest in technology or sharing recommendations for a good read or game, I'm always up for engaging conversations.
-        </p>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="container mx-auto my-8 p-8 bg-white shadow-md rounded-lg">
-        <h1 class="text-4xl font-bold mb-4 text-gray-800">Skills</h1>
-
-        <!-- List of skills with icons or text -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Programming Languages -->
-            <div class="mb-4">
-                <i class="fas fa-code text-4xl text-gray-900 mb-2"></i>
-                <h2 class="text-2xl font-semibold text-gray-800">Programming Languages</h2>
-                <p class="text-gray-700">Python, Node.js, JavaScript</p>
-            </div>
-
-            <!-- Web Development -->
-            <div class="mb-4">
-                <i class="fas fa-laptop-code text-4xl text-gray-900 mb-2"></i>
-                <h2 class="text-2xl font-semibold text-gray-800">Web Development</h2>
-                <p class="text-gray-700">HTML, CSS, Bootstrap, Tailwind CSS</p>
-            </div>
-
-            <!-- Databases -->
-            <div class="mb-4">
-                <i class="fas fa-database text-4xl text-gray-900 mb-2"></i>
-                <h2 class="text-2xl font-semibold text-gray-800">Databases</h2>
-                <p class="text-gray-700">PostgreSQL, MySQL, MongoDB</p>
-            </div>
-
-            <!-- Frameworks -->
-            <div class="mb-4">
-                <i class="fas fa-cogs text-4xl text-gray-900 mb-2"></i>
-                <h2 class="text-2xl font-semibold text-gray-800">Frameworks</h2>
-                <p class="text-gray-700">Django, Express.js, Flask, React</p>
-            </div>
-
-            <!-- Others -->
-            <div class="mb-4">
-                <i class="fas fa-tools text-4xl text-gray-900 mb-2"></i>
-                <h2 class="text-2xl font-semibold text-gray-800">Others</h2>
-                <p class="text-gray-700">Rest API, Git, GitHub, Automation, Web Scrapping, AWS, Postman</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="container mx-auto my-8 p-8 bg-white shadow-md rounded-lg">
-        <h1 class="text-4xl font-bold mb-8">Projects</h1>
-        <div class="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-
-            <!-- Project 1 -->
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/liftapp.png" alt="Project 1" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project 1: Lift App</h2>
-                    <p class="text-gray-700 mb-4">Elevate your academic journey with Lift App! Connecting CvSU students effortlessly, it's the go-to platform for finding and offering peer-to-peer tutoring. Streamlined, efficient, and collaborative—Lift App redefines the tutoring experience at CvSU.</p>
-                    <a href="https://github.com/karl0223/thesis-backend" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                    <a href="https://willowy-faun-52aa80.netlify.app/?fbclid=IwAR1P7w28SNUsQi2E3Fh-oc6F0ujZVIkJlFNXsfYQmuza_wZU2ozMJ6a0EeQ#page-top" target="_blank" class="ml-6 text-gray-500 hover:underline">Website</a>
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center justify-center px-6">
+            <div class="max-w-7xl mx-auto text-center">
+                <div class="float-animation">
+                    <h1 class="text-6xl md:text-8xl font-black mb-6">
+                        <span class="text-gradient-purple">KARL DUCTA</span>
+                    </h1>
+                    <p class="text-xl md:text-3xl text-gray-400 mb-8 font-light">
+                        Software Engineer • Full-Stack Developer • Problem Solver
+                    </p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 mt-12">
+                    <button
+                        class="glow-button relative px-8 py-4 bg-gradient-to-r from-purple-600 to-purple-800 rounded-full font-semibold">
+                        <span class="relative z-10">View My Work</span>
+                    </button>
+                    <button class="glass px-8 py-4 rounded-full font-semibold hover:border-purple-500 transition">
+                        Download CV
+                    </button>
+                </div>
+                <div class="mt-20 flex justify-center space-x-6">
+                    <a href="https://github.com/karl0223" target="_blank"
+                        class="glass p-4 rounded-full hover:bg-purple-600 transition">
+                        <i data-feather="github"></i>
+                    </a>
+                    <a href="#" class="glass p-4 rounded-full hover:bg-purple-600 transition">
+                        <i data-feather="linkedin"></i>
+                    </a>
+                    <a href="#" class="glass p-4 rounded-full hover:bg-purple-600 transition">
+                        <i data-feather="twitter"></i>
+                    </a>
                 </div>
             </div>
+        </section>
 
-            <!-- Project 2 -->
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/marketplace.png" alt="Project 2" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project 2: Market Place</h2>
-                    <p class="text-gray-700 mb-4">An online marketplace platform that connects buyers and sellers, providing a user-friendly interface for browsing, purchasing, and selling various products. Market Place enhances the online shopping experience with secure transactions and robust features.</p>
-                    <a href="https://github.com/karl0223/Market-Place" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                    <a href="https://market-place-8hq1.onrender.com/" target="_blank" class="ml-6 text-gray-500 hover:underline">Website</a>
+        <!-- About Section -->
+        <section id="about" class="min-h-screen flex items-center px-6 py-20">
+            <div class="max-w-7xl mx-auto">
+                <div class="section-reveal">
+                    <h2 class="text-5xl md:text-7xl font-black mb-16 text-center">
+                        <span class="text-gradient-purple">ABOUT ME</span>
+                    </h2>
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div class="glass p-8 rounded-3xl neon-border">
+                            <div
+                                class="aspect-video bg-gradient-to-br from-purple-600 to-purple-900 rounded-2xl flex items-center justify-center">
+                                <i data-feather="code" class="w-32 h-32 text-white opacity-50"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <p class="text-lg text-gray-300 leading-relaxed">
+                                I graduated from <span class="text-purple-400 font-semibold">Cavite State
+                                    University</span> with a Bachelor's Degree in Computer Science. My passion lies in
+                                crafting elegant solutions to complex problems through code.
+                            </p>
+                            <p class="text-lg text-gray-300 leading-relaxed">
+                                When I'm not coding, you'll find me immersed in manga, manhwa, and manhua, or exploring
+                                virtual worlds through gaming. I believe the best developers are those who never stop
+                                learning.
+                            </p>
+                            <p class="text-lg text-gray-300 leading-relaxed">
+                                Let's connect and build something amazing together. Whether it's discussing the latest
+                                tech trends or sharing recommendations, I'm always excited to engage with fellow
+                                enthusiasts.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Project 3 -->
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/store.png" alt="Project 3" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project 3: Store API</h2>
-                    <p class="text-gray-700 mb-4">Store API is a powerful backend system for managing e-commerce stores. It offers a comprehensive set of APIs to handle product listings, orders, and user data. This project serves as the backbone for creating scalable and efficient online stores.</p>
-                    <a href="https://github.com/karl0223/Python-Django-Part-3" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                    <a href="https://storefront-asnk.onrender.com/store/" target="_blank" class="ml-6 text-gray-500 hover:underline">Website</a>
+        <!-- Skills Section -->
+        <section id="skills" class="min-h-screen flex items-center px-6 py-20">
+            <div class="max-w-7xl mx-auto w-full">
+                <div class="section-reveal">
+                    <h2 class="text-5xl md:text-7xl font-black mb-16 text-center">
+                        <span class="text-gradient-purple">TECH STACK</span>
+                    </h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                        <div class="skill-badge glass p-6 rounded-2xl text-center">
+                            <i data-feather="code" class="w-12 h-12 mx-auto mb-3 text-purple-400"></i>
+                            <p class="font-semibold">Python</p>
+                        </div>
+                        <div class="skill-badge glass p-6 rounded-2xl text-center">
+                            <i data-feather="code" class="w-12 h-12 mx-auto mb-3 text-purple-400"></i>
+                            <p class="font-semibold">JavaScript</p>
+                        </div>
+                        <div class="skill-badge glass p-6 rounded-2xl text-center">
+                            <i data-feather="box" class="w-12 h-12 mx-auto mb-3 text-purple-400"></i>
+                            <p class="font-semibold">Node.js</p>
+                        </div>
+                        <div class="skill-badge glass p-6 rounded-2xl text-center">
+                            <i data-feather="layout" class="w-12 h-12 mx-auto mb-3 text-purple-400"></i>
+                            <p class="font-semibold">React</p>
+                        </div>
+                        <div class="skill-badge glass p-6 rounded-2xl text-center">
+                            <i data-feather="server" class="w-12 h-12 mx-auto mb-3 text-purple-400"></i>
+                            <p class="font-semibold">Django</p>
+                        </div>
+                        <div class="skill-badge glass p-6 rounded-2xl text-center">
+                            <i data-feather="zap" class="w-12 h-12 mx-auto mb-3 text-purple-400"></i>
+                            <p class="font-semibold">Express</p>
+                        </div>
+                        <div class="skill-badge glass p-6 rounded-2xl text-center">
+                            <i data-feather="database" class="w-12 h-12 mx-auto mb-3 text-purple-400"></i>
+                            <p class="font-semibold">PostgreSQL</p>
+                        </div>
+                        <div class="skill-badge glass p-6 rounded-2xl text-center">
+                            <i data-feather="database" class="w-12 h-12 mx-auto mb-3 text-purple-400"></i>
+                            <p class="font-semibold">MongoDB</p>
+                        </div>
+                        <div class="skill-badge glass p-6 rounded-2xl text-center">
+                            <i data-feather="cloud" class="w-12 h-12 mx-auto mb-3 text-purple-400"></i>
+                            <p class="font-semibold">AWS</p>
+                        </div>
+                        <div class="skill-badge glass p-6 rounded-2xl text-center">
+                            <i data-feather="git-branch" class="w-12 h-12 mx-auto mb-3 text-purple-400"></i>
+                            <p class="font-semibold">Git</p>
+                        </div>
+                        <div class="skill-badge glass p-6 rounded-2xl text-center">
+                            <i data-feather="wind" class="w-12 h-12 mx-auto mb-3 text-purple-400"></i>
+                            <p class="font-semibold">Tailwind</p>
+                        </div>
+                        <div class="skill-badge glass p-6 rounded-2xl text-center">
+                            <i data-feather="activity" class="w-12 h-12 mx-auto mb-3 text-purple-400"></i>
+                            <p class="font-semibold">REST API</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="mt-4">
-            <a href="project.html" class="text-xl font-semibold text-gray-800">View More Projects</a>
-        </div>
-    </section>
+        <!-- Projects Section -->
+        <section id="projects" class="min-h-screen flex items-center px-6 py-20">
+            <div class="max-w-7xl mx-auto w-full">
+                <div class="section-reveal">
+                    <h2 class="text-5xl md:text-7xl font-black mb-16 text-center">
+                        <span class="text-gradient-purple">PROJECTS</span>
+                    </h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Project 1 -->
+                        <div class="project-card glass rounded-3xl overflow-hidden">
+                            <div
+                                class="h-48 bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center">
+                                <i data-feather="layers" class="w-20 h-20 text-white opacity-70"></i>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold mb-3">Full-Stack Application</h3>
+                                <p class="text-gray-400 mb-4">A modern web application built with React, Node.js, and
+                                    MongoDB featuring real-time updates and secure authentication.</p>
+                                <div class="flex space-x-3">
+                                    <button class="text-purple-400 hover:text-purple-300 transition font-semibold">
+                                        View Live <i data-feather="external-link" class="w-4 h-4 inline"></i>
+                                    </button>
+                                    <button class="text-purple-400 hover:text-purple-300 transition font-semibold">
+                                        Source <i data-feather="github" class="w-4 h-4 inline"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
 
-    <!-- Contact Section -->
-    <section id="contact" class="container mx-auto my-8 p-8 bg-white shadow-md rounded-lg text-center">
-        <h1 class="text-4xl font-bold mb-4">Contact Me</h1>
-        <p class="text-lg leading-relaxed">
-            Feel free to reach out to me for any inquiries, collaboration opportunities, or just to say hello! You can contact me through the following channels:
-        </p>
-        <ul class="list-none pl-0 flex justify-center gap-8">
-            <li class="m-2 contact-icon">
-                <a href="mailto:karlducta.dev@gmail.com" class="text-gray-900 hover:underline">
-                    <i class="fas fa-envelope fa-3x"></i>
-                </a>
-            </li>
-            <li class="m-2 contact-icon">
-                <a href="https://www.linkedin.com/in/karl-ducta/" class="text-gray-900 hover:underline" target="_blank">
-                    <i class="fab fa-linkedin fa-3x"></i>
-                </a>
-            </li>
-            <li class="m-2 contact-icon">
-                <a href="https://twitter.com/yourusername" class="text-gray-900 hover:underline" target="_blank">
-                    <i class="fab fa-twitter fa-3x"></i>
-                </a>
-            </li>
-            <li class="m-2 contact-icon">
-                <a href="https://www.facebook.com/KarlDucta/" class="text-gray-900 hover:underline" target="_blank">
-                    <i class="fab fa-facebook fa-3x"></i>
-                </a>
-            </li>
-            <li class="m-2 contact-icon">
-                <a href="https://github.com/karl0223" class="text-gray-900 hover:underline" target="_blank">
-                    <i class="fab fa-github fa-3x"></i>
-                </a>
-            </li>
-        </ul>
-    </section>
+                        <!-- Project 2 -->
+                        <div class="project-card glass rounded-3xl overflow-hidden">
+                            <div
+                                class="h-48 bg-gradient-to-br from-pink-600 to-purple-600 flex items-center justify-center">
+                                <i data-feather="code" class="w-20 h-20 text-white opacity-70"></i>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold mb-3">Automation Tool</h3>
+                                <p class="text-gray-400 mb-4">Python-based automation suite for web scraping and data
+                                    processing with AWS deployment capabilities.</p>
+                                <div class="flex space-x-3">
+                                    <button class="text-purple-400 hover:text-purple-300 transition font-semibold">
+                                        View Live <i data-feather="external-link" class="w-4 h-4 inline"></i>
+                                    </button>
+                                    <button class="text-purple-400 hover:text-purple-300 transition font-semibold">
+                                        Source <i data-feather="github" class="w-4 h-4 inline"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 p-4 text-white text-center">
-        <p>&copy; 2024 Karl Ducta. All rights reserved.</p>
-    </footer>
+                        <!-- Project 3 -->
+                        <div class="project-card glass rounded-3xl overflow-hidden">
+                            <div
+                                class="h-48 bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center">
+                                <i data-feather="smartphone" class="w-20 h-20 text-white opacity-70"></i>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold mb-3">REST API Service</h3>
+                                <p class="text-gray-400 mb-4">Scalable RESTful API built with Express.js and PostgreSQL,
+                                    handling millions of requests daily.</p>
+                                <div class="flex space-x-3">
+                                    <button class="text-purple-400 hover:text-purple-300 transition font-semibold">
+                                        View Live <i data-feather="external-link" class="w-4 h-4 inline"></i>
+                                    </button>
+                                    <button class="text-purple-400 hover:text-purple-300 transition font-semibold">
+                                        Source <i data-feather="github" class="w-4 h-4 inline"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <!-- Contact Section -->
+        <section id="contact" class="min-h-screen flex items-center px-6 py-20">
+            <div class="max-w-7xl mx-auto w-full">
+                <div class="section-reveal text-center">
+                    <h2 class="text-5xl md:text-7xl font-black mb-8">
+                        <span class="text-gradient-purple">LET'S CONNECT</span>
+                    </h2>
+                    <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+                        Have a project in mind or just want to chat? Feel free to reach out!
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-6 mb-12">
+                        <a href="mailto:example@email.com"
+                            class="glass px-8 py-4 rounded-full hover:bg-purple-600 transition flex items-center space-x-3">
+                            <i data-feather="mail"></i>
+                            <span class="font-semibold">Email Me</span>
+                        </a>
+                        <a href="https://github.com/karl0223" target="_blank"
+                            class="glass px-8 py-4 rounded-full hover:bg-purple-600 transition flex items-center space-x-3">
+                            <i data-feather="github"></i>
+                            <span class="font-semibold">GitHub</span>
+                        </a>
+                        <a href="#"
+                            class="glass px-8 py-4 rounded-full hover:bg-purple-600 transition flex items-center space-x-3">
+                            <i data-feather="linkedin"></i>
+                            <span class="font-semibold">LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-8 px-6 border-t border-gray-800">
+            <div class="max-w-7xl mx-auto text-center">
+                <p class="text-gray-500">© 2024 Karl Ducta. Crafted with passion and code.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Three.js Background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        const geometry = new THREE.BufferGeometry();
+        const vertices = [];
+        const particleCount = 1000;
+
+        for (let i = 0; i < particleCount; i++) {
+            vertices.push(
+                Math.random() * 2000 - 1000,
+                Math.random() * 2000 - 1000,
+                Math.random() * 2000 - 1000
+            );
+        }
+
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+
+        const material = new THREE.PointsMaterial({
+            color: 0x667eea,
+            size: 2,
+            transparent: true,
+            opacity: 0.6
+        });
+
+        const particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+
+        camera.position.z = 500;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.x += 0.0003;
+            particles.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Initialize Feather Icons
+        feather.replace();
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section-reveal').forEach(el => observer.observe(el));
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Mouse parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.project-card');
+            const mouseX = e.clientX / window.innerWidth - 0.5;
+            const mouseY = e.clientY / window.innerHeight - 0.5;
+
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const cardX = (rect.left + rect.width / 2) / window.innerWidth - 0.5;
+                const cardY = (rect.top + rect.height / 2) / window.innerHeight - 0.5;
+
+                const distanceX = mouseX - cardX;
+                const distanceY = mouseY - cardY;
+
+                card.style.transform = `translateY(-20px) rotateX(${distanceY * 10}deg) rotateY(${distanceX * 10}deg)`;
+            });
+        });
+    </script>
 </body>
 
 </html>

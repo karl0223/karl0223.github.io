@@ -1,151 +1,600 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="icon" href="images/folder.png" type="image/png" />
-    <title>Karl Ducta - Portfolio</title>
+    <title>Karl Ducta - Projects</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            overflow-x: hidden;
+            background: #0a0a0a;
+        }
+        
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .project-card {
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+        
+        .project-card:hover::before {
+            opacity: 1;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.3);
+        }
+        
+        .project-card img {
+            transition: transform 0.5s ease;
+        }
+        
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(102, 126, 234, 0.2);
+            color: #a5b4fc;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .project-card:nth-child(1) { animation-delay: 0.1s; }
+        .project-card:nth-child(2) { animation-delay: 0.2s; }
+        .project-card:nth-child(3) { animation-delay: 0.3s; }
+        .project-card:nth-child(4) { animation-delay: 0.4s; }
+        .project-card:nth-child(5) { animation-delay: 0.5s; }
+        .project-card:nth-child(6) { animation-delay: 0.6s; }
+        .project-card:nth-child(7) { animation-delay: 0.7s; }
+        .project-card:nth-child(8) { animation-delay: 0.8s; }
+        .project-card:nth-child(9) { animation-delay: 0.9s; }
+        
+        nav {
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-hover {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-hover:hover::before {
+            left: 100%;
+        }
+        
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            height: 12rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+    </style>
 </head>
-
-<body class="bg-gray-100 font-sans text-gray-900">
-    <!-- Navigation -->
-    <nav class="bg-gray-900 p-4 text-white">
-        <div class="container mx-auto flex justify-between items-center">
-            <div>
-                <a href="index.html" class="text-3xl font-bold">Karl Ducta</a>
-            </div>
-            <ul class="flex space-x-8">
-                <li class="text-xl font-bold"><a href="../index.html#about" class="hover:text-gray-200">About</a></li>
-                <li class="text-xl font-bold"><a href="../index.html#skills" class="hover:text-gray-200">Skills</a></li>
-                <li class="text-xl font-bold"><a href="../index.html#projects" class="hover:text-gray-200">Projects</a></li>
-                <li class="text-xl font-bold"><a href="../index.html#contact" class="hover:text-gray-200">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- Projects Section -->
-    <section id="projects" class="container mx-auto my-8 p-8 bg-white shadow-md rounded-lg">
-        <h1 class="text-4xl font-bold mb-8">Projects</h1>
-        <div class="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-
-            <!-- Project 1 -->
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/staycation-oasis-site.png" alt="Project 1" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project: Staycation Oasis</h2>
-                    <p class="text-gray-700 mb-4">A React project that utilizes React Query.</p>
-                    <a href="https://github.com/karl0223/the-wild-oasis" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                    <a href="https://staycation-oasis.netlify.app" target="_blank" class="ml-6 text-gray-500 hover:underline">Website</a>
+<body class="text-white">
+    <div id="canvas-container"></div>
+    
+    <div class="content-wrapper">
+        <!-- Navigation -->
+        <nav id="navbar" class="fixed w-full top-0 z-50 py-4">
+            <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+                <a href="index.html" class="text-2xl font-bold">
+                    <span class="gradient-text">KD</span>
+                </a>
+                <div class="flex items-center space-x-8">
+                    <a href="index.html#about" class="hover:text-purple-400 transition">About</a>
+                    <a href="index.html#skills" class="hover:text-purple-400 transition">Skills</a>
+                    <a href="index.html#projects" class="hover:text-purple-400 transition text-purple-400">Projects</a>
+                    <a href="index.html#contact" class="hover:text-purple-400 transition">Contact</a>
+                    <a href="index.html" class="glass px-4 py-2 rounded-full hover:bg-purple-600 transition">
+                        <i data-feather="home" class="w-4 h-4"></i>
+                    </a>
                 </div>
             </div>
+        </nav>
 
-            <!-- Project 2 -->
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/chatapp.png" alt="Project 2" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project: Chat App</h2>
-                    <p class="text-gray-700 mb-4">A simple real-time chat app created using Node.js and Socket.io.</p>
-                    <a href="https://github.com/karl0223/node-chat-app" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                    <a href="https://node-chat-app-zjki.onrender.com" target="_blank" class="ml-6 text-gray-500 hover:underline">Website</a>
+        <!-- Hero Section -->
+        <section class="pt-32 pb-12 px-6">
+            <div class="max-w-7xl mx-auto text-center">
+                <h1 class="text-6xl md:text-8xl font-black mb-6">
+                    <span class="gradient-text">MY PROJECTS</span>
+                </h1>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-8">
+                    A collection of my recent work showcasing expertise in modern web development, from React applications to full-stack solutions.
+                </p>
+                
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button class="filter-btn glass px-6 py-3 rounded-full active" data-filter="all">
+                        All Projects
+                    </button>
+                    <button class="filter-btn glass px-6 py-3 rounded-full" data-filter="react">
+                        React
+                    </button>
+                    <button class="filter-btn glass px-6 py-3 rounded-full" data-filter="fullstack">
+                        Full-Stack
+                    </button>
+                    <button class="filter-btn glass px-6 py-3 rounded-full" data-filter="backend">
+                        Backend
+                    </button>
                 </div>
             </div>
+        </section>
 
-            <!-- Project 3 -->
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/blog-site.png" alt="Project 3" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project: Blog Website</h2>
-                    <p class="text-gray-700 mb-4">A simple blog website created using flask.</p>
-                    <a href="https://github.com/karl0223/karl-blog" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
+        <!-- Projects Grid -->
+        <section class="px-6 pb-20">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                    
+                    <!-- Project 1: Staycation Oasis -->
+                    <div class="project-card glass rounded-3xl fade-in" data-category="react fullstack">
+                        <div class="image-container">
+                            <div class="w-full h-full flex items-center justify-center">
+                                <i data-feather="home" class="w-24 h-24 text-white opacity-70"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 relative z-10">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="tag">React</span>
+                                <span class="tag">React Query</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Staycation Oasis</h3>
+                            <p class="text-gray-400 mb-4">A React project that utilizes React Query for efficient data management and state synchronization.</p>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/karl0223/the-wild-oasis" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="github" class="w-4 h-4"></i>
+                                    <span>Code</span>
+                                </a>
+                                <a href="https://staycation-oasis.netlify.app" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="external-link" class="w-4 h-4"></i>
+                                    <span>Live Demo</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Chat App -->
+                    <div class="project-card glass rounded-3xl fade-in" data-category="fullstack backend">
+                        <div class="image-container">
+                            <div class="w-full h-full flex items-center justify-center">
+                                <i data-feather="message-circle" class="w-24 h-24 text-white opacity-70"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 relative z-10">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="tag">Node.js</span>
+                                <span class="tag">Socket.io</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Chat App</h3>
+                            <p class="text-gray-400 mb-4">A simple real-time chat application created using Node.js and Socket.io for instant messaging.</p>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/karl0223/node-chat-app" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="github" class="w-4 h-4"></i>
+                                    <span>Code</span>
+                                </a>
+                                <a href="https://node-chat-app-zjki.onrender.com" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="external-link" class="w-4 h-4"></i>
+                                    <span>Live Demo</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Blog Website -->
+                    <div class="project-card glass rounded-3xl fade-in" data-category="fullstack backend">
+                        <div class="image-container">
+                            <div class="w-full h-full flex items-center justify-center">
+                                <i data-feather="file-text" class="w-24 h-24 text-white opacity-70"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 relative z-10">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="tag">Flask</span>
+                                <span class="tag">Python</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Blog Website</h3>
+                            <p class="text-gray-400 mb-4">A simple blog website created using Flask framework with full CRUD functionality.</p>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/karl0223/karl-blog" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="github" class="w-4 h-4"></i>
+                                    <span>Code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Watched Movies -->
+                    <div class="project-card glass rounded-3xl fade-in" data-category="react">
+                        <div class="image-container">
+                            <div class="w-full h-full flex items-center justify-center">
+                                <i data-feather="film" class="w-24 h-24 text-white opacity-70"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 relative z-10">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="tag">React</span>
+                                <span class="tag">Hooks</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Watched Movies</h3>
+                            <p class="text-gray-400 mb-4">A React project that uses state hooks to manage and track your watched movies collection.</p>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/karl0223/WatchedMovie-React" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="github" class="w-4 h-4"></i>
+                                    <span>Code</span>
+                                </a>
+                                <a href="https://karl-watched-movies.netlify.app/" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="external-link" class="w-4 h-4"></i>
+                                    <span>Live Demo</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: React Quiz App -->
+                    <div class="project-card glass rounded-3xl fade-in" data-category="react">
+                        <div class="image-container">
+                            <div class="w-full h-full flex items-center justify-center">
+                                <i data-feather="help-circle" class="w-24 h-24 text-white opacity-70"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 relative z-10">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="tag">React</span>
+                                <span class="tag">useReducer</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">React Quiz App</h3>
+                            <p class="text-gray-400 mb-4">A React project that uses useReducer hooks for complex state management and quiz logic.</p>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/karl0223/react-quiz" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="github" class="w-4 h-4"></i>
+                                    <span>Code</span>
+                                </a>
+                                <a href="https://karl-react-quiz-app.netlify.app/" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="external-link" class="w-4 h-4"></i>
+                                    <span>Live Demo</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6: Pizza Parlor App -->
+                    <div class="project-card glass rounded-3xl fade-in" data-category="react">
+                        <div class="image-container">
+                            <div class="w-full h-full flex items-center justify-center">
+                                <i data-feather="shopping-cart" class="w-24 h-24 text-white opacity-70"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 relative z-10">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="tag">React</span>
+                                <span class="tag">Redux Toolkit</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Pizza Parlor App</h3>
+                            <p class="text-gray-400 mb-4">A React project that utilizes the Redux toolkit for global state management in an e-commerce app.</p>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/karl0223/fast-react-pizza" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="github" class="w-4 h-4"></i>
+                                    <span>Code</span>
+                                </a>
+                                <a href="https://react-pizza-parlor.netlify.app/" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="external-link" class="w-4 h-4"></i>
+                                    <span>Live Demo</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 7: React Bank App -->
+                    <div class="project-card glass rounded-3xl fade-in" data-category="react">
+                        <div class="image-container">
+                            <div class="w-full h-full flex items-center justify-center">
+                                <i data-feather="dollar-sign" class="w-24 h-24 text-white opacity-70"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 relative z-10">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="tag">React</span>
+                                <span class="tag">Redux</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">The React Bank App</h3>
+                            <p class="text-gray-400 mb-4">A React project that utilizes Redux for managing complex banking application state.</p>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/karl0223/redux-intro" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="github" class="w-4 h-4"></i>
+                                    <span>Code</span>
+                                </a>
+                                <a href="https://the-react-bank-app.netlify.app/" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="external-link" class="w-4 h-4"></i>
+                                    <span>Live Demo</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 8: Worldwise -->
+                    <div class="project-card glass rounded-3xl fade-in" data-category="react">
+                        <div class="image-container">
+                            <div class="w-full h-full flex items-center justify-center">
+                                <i data-feather="map" class="w-24 h-24 text-white opacity-70"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 relative z-10">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="tag">React</span>
+                                <span class="tag">Context API</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Worldwise - Travel Map</h3>
+                            <p class="text-gray-400 mb-4">A React project that utilizes the Context API for managing global state in a travel tracking app.</p>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/karl0223/worldwise" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="github" class="w-4 h-4"></i>
+                                    <span>Code</span>
+                                </a>
+                                <a href="https://karl-worldwise.netlify.app/" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="external-link" class="w-4 h-4"></i>
+                                    <span>Live Demo</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 9: Pizza Menu -->
+                    <div class="project-card glass rounded-3xl fade-in" data-category="react">
+                        <div class="image-container">
+                            <div class="w-full h-full flex items-center justify-center">
+                                <i data-feather="menu" class="w-24 h-24 text-white opacity-70"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 relative z-10">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="tag">React</span>
+                                <span class="tag">Components</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Pizza Menu</h3>
+                            <p class="text-gray-400 mb-4">A simple Pizza Menu app with React showcasing component composition and props.</p>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/karl0223/pizza-menu" target="_blank" class="btn-hover flex items-center space-x-2 text-purple-400 hover:text-purple-300 transition">
+                                    <i data-feather="github" class="w-4 h-4"></i>
+                                    <span>Code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
+        </section>
 
-            <!-- Project 4 -->
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/watched-movies.png" alt="Project 4" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project: Watched Movies</h2>
-                    <p class="text-gray-700 mb-4">A React project that uses state hooks.</p>
-                    <a href="https://github.com/karl0223/WatchedMovie-React" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                    <a href="https://karl-watched-movies.netlify.app/" target="_blank" class="ml-6 text-gray-500 hover:underline">Website</a>
-                </div>
+        <!-- Footer -->
+        <footer class="py-8 px-6 border-t border-gray-800">
+            <div class="max-w-7xl mx-auto text-center">
+                <p class="text-gray-500">© 2024 Karl Ducta. Crafted with passion and code.</p>
             </div>
+        </footer>
+    </div>
 
-            <!-- Project 5 -->
-
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/react-quiz.png" alt="Project 5" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project: React Quiz App</h2>
-                    <p class="text-gray-700 mb-4">A React project that uses useReducer hooks.</p>
-                    <a href="https://github.com/karl0223/react-quiz" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                    <a href="https://karl-react-quiz-app.netlify.app/" target="_blank" class="ml-6 text-gray-500 hover:underline">Website</a>
-                </div>
-            </div>
-
-            <!-- Project 6 -->
-
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/fast-pizza.png" alt="Project 6" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project: Pizza Parlor App</h2>
-                    <p class="text-gray-700 mb-4">A React project that utilizes the Redux toolkit.</p>
-                    <a href="https://github.com/karl0223/fast-react-pizza" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                    <a href="https://react-pizza-parlor.netlify.app/" target="_blank" class="ml-6 text-gray-500 hover:underline">Website</a>
-                </div>
-            </div>
-
-            <!-- Project 7 -->
-
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/redux-bank.png" alt="Project 7" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project: The React Bank App</h2>
-                    <p class="text-gray-700 mb-4">A React project that utilizes the Redux.</p>
-                    <a href="https://github.com/karl0223/redux-intro" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                    <a href="https://the-react-bank-app.netlify.app/" target="_blank" class="ml-6 text-gray-500 hover:underline">Website</a>
-                </div>
-            </div>
-
-             <!-- Project 8 -->
-
-             <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/wordwise.png" alt="Project 8" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project: Worldwise - Travel Map</h2>
-                    <p class="text-gray-700 mb-4">A React project that utilizes the Context API.</p>
-                    <a href="https://github.com/karl0223/worldwise" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                    <a href="https://karl-worldwise.netlify.app/" target="_blank" class="ml-6 text-gray-500 hover:underline">Website</a>
-                </div>
-            </div>
-
-             <!-- Project 9 -->
-
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/pizza.png" alt="Project 9" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project: Pizza Menu</h2>
-                    <p class="text-gray-700 mb-4">A simple Pizza Menu app with React.</p>
-                    <a href="https://github.com/karl0223/pizza-menu" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                </div>
-            </div>
-
-        </div>
-        <div class="mt-4">
-            <a href="index.html" class="text-xl font-semibold text-gray-800">Go Back to Home</a>
-        </div>
-    </section>
-
-
-    <!-- Footer -->
-    <footer class="bg-gray-900 p-4 text-white text-center">
-        <p>&copy; 2024 Karl Ducta. All rights reserved.</p>
-    </footer>
-
+    <script>
+        // Three.js Background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+        
+        const geometry = new THREE.BufferGeometry();
+        const vertices = [];
+        const particleCount = 1000;
+        
+        for (let i = 0; i < particleCount; i++) {
+            vertices.push(
+                Math.random() * 2000 - 1000,
+                Math.random() * 2000 - 1000,
+                Math.random() * 2000 - 1000
+            );
+        }
+        
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+        
+        const material = new THREE.PointsMaterial({
+            color: 0x667eea,
+            size: 2,
+            transparent: true,
+            opacity: 0.6
+        });
+        
+        const particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+        
+        camera.position.z = 500;
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.x += 0.0003;
+            particles.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+        
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                projectCards.forEach(card => {
+                    if (filter === 'all') {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        const categories = card.getAttribute('data-category').split(' ');
+                        if (categories.includes(filter)) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(30px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Mouse parallax effect on cards
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.project-card');
+            const mouseX = e.clientX / window.innerWidth - 0.5;
+            const mouseY = e.clientY / window.innerHeight - 0.5;
+            
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const cardX = (rect.left + rect.width / 2) / window.innerWidth - 0.5;
+                const cardY = (rect.top + rect.height / 2) / window.innerHeight - 0.5;
+                
+                const distanceX = mouseX - cardX;
+                const distanceY = mouseY - cardY;
+                
+                const rotateX = distanceY * 5;
+                const rotateY = distanceX * 5;
+                
+                card.style.transform = `translateY(-15px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+        });
+        
+        // Reset card transform when mouse leaves
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+    </script>
 </body>
-
 </html>
