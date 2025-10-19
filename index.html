@@ -4,173 +4,328 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="icon" href="images/folder.png" type="image/png" />
-    <title>Karl Ducta - Portfolio</title>
+    <title>Karl Ducta - Software Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #000000;
+        }
+
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 1px solid #222;
+        }
+    </style>
 </head>
 
-<body class="bg-gray-100 font-sans text-gray-900">
+<body class="text-white">
     <!-- Navigation -->
-    <nav class="bg-gray-900 p-4 text-white">
-        <div class="container mx-auto flex justify-between items-center">
-            <div>
-                <a href="" class="text-3xl font-bold">Karl Ducta</a>
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 py-6 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold">KARL DUCTA</a>
+            <div class="flex space-x-8 text-sm">
+                <a href="#about" class="hover:text-gray-400 transition">ABOUT</a>
+                <a href="#skills" class="hover:text-gray-400 transition">SKILLS</a>
+                <a href="projects.html" class="hover:text-gray-400 transition">PROJECTS</a>
+                <a href="#contact" class="hover:text-gray-400 transition">CONTACT</a>
             </div>
-            <ul class="flex space-x-8">
-                <li class="text-xl font-bold"><a href="#about" class="hover:text-gray-200">About</a></li>
-                <li class="text-xl font-bold"><a href="#skills" class="hover:text-gray-200">Skills</a></li>
-                <li class="text-xl font-bold"><a href="#projects" class="hover:text-gray-200">Projects</a></li>
-                <li class="text-xl font-bold"><a href="#contact" class="hover:text-gray-200">Contact</a></li>
-            </ul>
         </div>
     </nav>
 
-    <!-- Introduction Section -->
-    <section class="container mx-auto my-8 p-8 bg-white shadow-md rounded-lg text-center">
-        <h1 class="text-4xl font-bold mb-4">Hello, I'm Karl Ducta</h1>
-        <p class="text-lg leading-relaxed">A passionate software engineer with a focus on creating efficient and scalable solutions.</p>
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-7xl md:text-9xl font-black mb-6 tracking-tight">
+                KARL<br />DUCTA
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 mb-4">Software Engineer</p>
+            <p class="text-base text-gray-500 mb-12 max-w-2xl mx-auto">
+                Creating efficient and scalable solutions with modern web technologies
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="projects.html"
+                    class="px-8 py-4 bg-white text-black font-semibold hover:bg-gray-200 transition">
+                    VIEW PROJECTS
+                </a>
+                <a href="#contact"
+                    class="px-8 py-4 border border-white hover:bg-white hover:text-black font-semibold transition">
+                    CONTACT ME
+                </a>
+            </div>
+            <div class="mt-16 flex justify-center space-x-6">
+                <a href="https://github.com/karl0223" target="_blank"
+                    class="border border-gray-800 p-3 hover:border-white transition">
+                    <i data-feather="github" class="w-5 h-5"></i>
+                </a>
+                <a href="#contact" class="border border-gray-800 p-3 hover:border-white transition">
+                    <i data-feather="linkedin" class="w-5 h-5"></i>
+                </a>
+                <a href="#contact" class="border border-gray-800 p-3 hover:border-white transition">
+                    <i data-feather="twitter" class="w-5 h-5"></i>
+                </a>
+                <a href="#contact" class="border border-gray-800 p-3 hover:border-white transition">
+                    <i data-feather="mail" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="container mx-auto my-8 p-8 bg-white shadow-md rounded-lg">
-        <h1 class="text-4xl font-bold mb-4 text-gray-800">About</h1>
-        <p class="text-gray-700 text-lg leading-relaxed">
-            I graduated from Cavite State University with a Bachelor's Degree in Computer Science. My passion lies in Software Development, and I'm enthusiastic about learning new things related to it. Beyond coding, I find joy in reading manga, manhwa, and manhua. I'm also an avid player of computer games.
-        </p>
-        <p class="text-gray-700 text-lg leading-relaxed">
-            I'm excited to connect with others who share similar interests and learn from their experiences. Whether it's discussing the latest in technology or sharing recommendations for a good read or game, I'm always up for engaging conversations.
-        </p>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="container mx-auto my-8 p-8 bg-white shadow-md rounded-lg">
-        <h1 class="text-4xl font-bold mb-4 text-gray-800">Skills</h1>
-
-        <!-- List of skills with icons or text -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Programming Languages -->
-            <div class="mb-4">
-                <i class="fas fa-code text-4xl text-gray-900 mb-2"></i>
-                <h2 class="text-2xl font-semibold text-gray-800">Programming Languages</h2>
-                <p class="text-gray-700">Python, Node.js, JavaScript</p>
-            </div>
-
-            <!-- Web Development -->
-            <div class="mb-4">
-                <i class="fas fa-laptop-code text-4xl text-gray-900 mb-2"></i>
-                <h2 class="text-2xl font-semibold text-gray-800">Web Development</h2>
-                <p class="text-gray-700">HTML, CSS, Bootstrap, Tailwind CSS</p>
-            </div>
-
-            <!-- Databases -->
-            <div class="mb-4">
-                <i class="fas fa-database text-4xl text-gray-900 mb-2"></i>
-                <h2 class="text-2xl font-semibold text-gray-800">Databases</h2>
-                <p class="text-gray-700">PostgreSQL, MySQL, MongoDB</p>
-            </div>
-
-            <!-- Frameworks -->
-            <div class="mb-4">
-                <i class="fas fa-cogs text-4xl text-gray-900 mb-2"></i>
-                <h2 class="text-2xl font-semibold text-gray-800">Frameworks</h2>
-                <p class="text-gray-700">Django, Express.js, Flask, React</p>
-            </div>
-
-            <!-- Others -->
-            <div class="mb-4">
-                <i class="fas fa-tools text-4xl text-gray-900 mb-2"></i>
-                <h2 class="text-2xl font-semibold text-gray-800">Others</h2>
-                <p class="text-gray-700">Rest API, Git, GitHub, Automation, Web Scrapping, AWS, Postman</p>
+    <section id="about" class="min-h-screen flex items-center px-6 py-20 border-t border-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-5xl md:text-6xl font-black mb-16">
+                ABOUT ME
+            </h2>
+            <div class="grid md:grid-cols-2 gap-16 items-start">
+                <div class="bg-white h-96"></div>
+                <div class="space-y-6 text-gray-400">
+                    <p class="text-lg leading-relaxed">
+                        I graduated from <span class="text-white font-semibold">Cavite State University</span> with a
+                        Bachelor's Degree in Computer Science. My passion lies in Software Development, and I'm
+                        enthusiastic about learning new things related to it.
+                    </p>
+                    <p class="text-lg leading-relaxed">
+                        Beyond coding, I find joy in reading manga, manhwa, and manhua. I'm also an avid player of
+                        computer games.
+                    </p>
+                    <p class="text-lg leading-relaxed">
+                        I'm excited to connect with others who share similar interests and learn from their experiences.
+                        Whether it's discussing the latest in technology or sharing recommendations for a good read or
+                        game, I'm always up for engaging conversations.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-6">
+                        <div class="border border-gray-800 px-6 py-3">
+                            <i data-feather="map-pin" class="w-4 h-4 inline mr-2"></i>
+                            <span>Cavite, Philippines</span>
+                        </div>
+                        <div class="border border-gray-800 px-6 py-3">
+                            <i data-feather="briefcase" class="w-4 h-4 inline mr-2"></i>
+                            <span>Open to Work</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="container mx-auto my-8 p-8 bg-white shadow-md rounded-lg">
-        <h1 class="text-4xl font-bold mb-8">Projects</h1>
-        <div class="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+    <!-- Skills Section -->
+    <section id="skills" class="min-h-screen flex items-center px-6 py-20 border-t border-gray-900">
+        <div class="max-w-6xl mx-auto w-full">
+            <h2 class="text-5xl md:text-6xl font-black mb-16">
+                SKILLS
+            </h2>
 
-            <!-- Project 1 -->
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/liftapp.png" alt="Project 1" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project 1: Lift App</h2>
-                    <p class="text-gray-700 mb-4">Elevate your academic journey with Lift App! Connecting CvSU students effortlessly, it's the go-to platform for finding and offering peer-to-peer tutoring. Streamlined, efficient, and collaborative—Lift App redefines the tutoring experience at CvSU.</p>
-                    <a href="https://github.com/karl0223/thesis-backend" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                    <a href="https://willowy-faun-52aa80.netlify.app/?fbclid=IwAR1P7w28SNUsQi2E3Fh-oc6F0ujZVIkJlFNXsfYQmuza_wZU2ozMJ6a0EeQ#page-top" target="_blank" class="ml-6 text-gray-500 hover:underline">Website</a>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Programming Languages -->
+                <div class="border border-gray-800 p-8 hover-scale">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i data-feather="code" class="w-5 h-5 mr-3"></i>
+                        LANGUAGES
+                    </h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>Python</li>
+                        <li>JavaScript</li>
+                        <li>Node.js</li>
+                    </ul>
                 </div>
-            </div>
 
-            <!-- Project 2 -->
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/marketplace.png" alt="Project 2" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project 2: Market Place</h2>
-                    <p class="text-gray-700 mb-4">An online marketplace platform that connects buyers and sellers, providing a user-friendly interface for browsing, purchasing, and selling various products. Market Place enhances the online shopping experience with secure transactions and robust features.</p>
-                    <a href="https://github.com/karl0223/Market-Place" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                    <a href="https://market-place-8hq1.onrender.com/" target="_blank" class="ml-6 text-gray-500 hover:underline">Website</a>
+                <!-- Web Development -->
+                <div class="border border-gray-800 p-8 hover-scale">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i data-feather="globe" class="w-5 h-5 mr-3"></i>
+                        FRONTEND
+                    </h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>HTML & CSS</li>
+                        <li>Bootstrap</li>
+                        <li>Tailwind CSS</li>
+                    </ul>
                 </div>
-            </div>
 
-            <!-- Project 3 -->
-            <div class="project-container bg-white rounded-md overflow-hidden shadow-lg border border-gray-300">
-                <img src="images/store.png" alt="Project 3" class="w-full h-48 object-cover">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold mb-2">Project 3: Store API</h2>
-                    <p class="text-gray-700 mb-4">Store API is a powerful backend system for managing e-commerce stores. It offers a comprehensive set of APIs to handle product listings, orders, and user data. This project serves as the backbone for creating scalable and efficient online stores.</p>
-                    <a href="https://github.com/karl0223/Python-Django-Part-3" target="_blank" class="text-gray-500 hover:underline">View on GitHub</a>
-                    <a href="https://storefront-asnk.onrender.com/store/" target="_blank" class="ml-6 text-gray-500 hover:underline">Website</a>
+                <!-- Frameworks -->
+                <div class="border border-gray-800 p-8 hover-scale">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i data-feather="layers" class="w-5 h-5 mr-3"></i>
+                        FRAMEWORKS
+                    </h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>React</li>
+                        <li>Django</li>
+                        <li>Express.js</li>
+                        <li>Flask</li>
+                    </ul>
+                </div>
+
+                <!-- Databases & Tools -->
+                <div class="border border-gray-800 p-8 hover-scale">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i data-feather="database" class="w-5 h-5 mr-3"></i>
+                        DATABASE
+                    </h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>PostgreSQL</li>
+                        <li>MySQL</li>
+                        <li>MongoDB</li>
+                    </ul>
+                </div>
+
+                <!-- Tools -->
+                <div class="border border-gray-800 p-8 hover-scale md:col-span-2 lg:col-span-4">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i data-feather="tool" class="w-5 h-5 mr-3"></i>
+                        TOOLS & OTHERS
+                    </h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-gray-400">
+                        <div>Git & GitHub</div>
+                        <div>AWS</div>
+                        <div>Postman</div>
+                        <div>REST API</div>
+                        <div>Automation</div>
+                        <div>Web Scraping</div>
+                    </div>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div class="mt-4">
-            <a href="project.html" class="text-xl font-semibold text-gray-800">View More Projects</a>
+    <!-- Featured Projects -->
+    <section class="min-h-screen flex items-center px-6 py-20 border-t border-gray-900">
+        <div class="max-w-6xl mx-auto w-full">
+            <h2 class="text-5xl md:text-6xl font-black mb-8">
+                FEATURED PROJECTS
+            </h2>
+            <p class="text-gray-400 mb-16 text-lg">
+                Selected work showcasing my expertise
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <!-- Project 1 -->
+                <div class="border border-gray-800 hover-scale">
+                    <div class="aspect-video bg-white"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Staycation Oasis</h3>
+                        <p class="text-gray-400 mb-4 text-sm">React Query project with modern UI</p>
+                        <div class="flex gap-2 text-xs">
+                            <span class="border border-gray-800 px-3 py-1">REACT</span>
+                            <span class="border border-gray-800 px-3 py-1">REACT QUERY</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="border border-gray-800 hover-scale">
+                    <div class="aspect-video bg-white"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Chat Application</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Real-time chat with Socket.io</p>
+                        <div class="flex gap-2 text-xs">
+                            <span class="border border-gray-800 px-3 py-1">NODE.JS</span>
+                            <span class="border border-gray-800 px-3 py-1">SOCKET.IO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="border border-gray-800 hover-scale">
+                    <div class="aspect-video bg-white"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Pizza Parlor</h3>
+                        <p class="text-gray-400 mb-4 text-sm">E-commerce with Redux toolkit</p>
+                        <div class="flex gap-2 text-xs">
+                            <span class="border border-gray-800 px-3 py-1">REACT</span>
+                            <span class="border border-gray-800 px-3 py-1">REDUX</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="projects.html"
+                    class="inline-flex items-center px-8 py-4 border border-white hover:bg-white hover:text-black transition font-semibold">
+                    VIEW ALL PROJECTS
+                    <i data-feather="arrow-right" class="ml-3 w-5 h-5"></i>
+                </a>
+            </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="container mx-auto my-8 p-8 bg-white shadow-md rounded-lg text-center">
-        <h1 class="text-4xl font-bold mb-4">Contact Me</h1>
-        <p class="text-lg leading-relaxed">
-            Feel free to reach out to me for any inquiries, collaboration opportunities, or just to say hello! You can contact me through the following channels:
-        </p>
-        <ul class="list-none pl-0 flex justify-center gap-8">
-            <li class="m-2 contact-icon">
-                <a href="mailto:karlducta.dev@gmail.com" class="text-gray-900 hover:underline">
-                    <i class="fas fa-envelope fa-3x"></i>
+    <section id="contact" class="min-h-screen flex items-center px-6 py-20 border-t border-gray-900">
+        <div class="max-w-6xl mx-auto w-full text-center">
+            <h2 class="text-5xl md:text-6xl font-black mb-8">
+                GET IN TOUCH
+            </h2>
+            <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+                Feel free to reach out for collaborations or opportunities
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="mailto:example@email.com"
+                    class="border border-gray-800 px-8 py-4 hover:border-white transition flex items-center">
+                    <i data-feather="mail" class="mr-3"></i>
+                    EMAIL
                 </a>
-            </li>
-            <li class="m-2 contact-icon">
-                <a href="https://www.linkedin.com/in/karl-ducta/" class="text-gray-900 hover:underline" target="_blank">
-                    <i class="fab fa-linkedin fa-3x"></i>
+                <a href="https://github.com/karl0223" target="_blank"
+                    class="border border-gray-800 px-8 py-4 hover:border-white transition flex items-center">
+                    <i data-feather="github" class="mr-3"></i>
+                    GITHUB
                 </a>
-            </li>
-            <li class="m-2 contact-icon">
-                <a href="https://twitter.com/yourusername" class="text-gray-900 hover:underline" target="_blank">
-                    <i class="fab fa-twitter fa-3x"></i>
+                <a href="#" class="border border-gray-800 px-8 py-4 hover:border-white transition flex items-center">
+                    <i data-feather="linkedin" class="mr-3"></i>
+                    LINKEDIN
                 </a>
-            </li>
-            <li class="m-2 contact-icon">
-                <a href="https://www.facebook.com/KarlDucta/" class="text-gray-900 hover:underline" target="_blank">
-                    <i class="fab fa-facebook fa-3x"></i>
+                <a href="#" class="border border-gray-800 px-8 py-4 hover:border-white transition flex items-center">
+                    <i data-feather="twitter" class="mr-3"></i>
+                    TWITTER
                 </a>
-            </li>
-            <li class="m-2 contact-icon">
-                <a href="https://github.com/karl0223" class="text-gray-900 hover:underline" target="_blank">
-                    <i class="fab fa-github fa-3x"></i>
-                </a>
-            </li>
-        </ul>
+            </div>
+        </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 p-4 text-white text-center">
-        <p>&copy; 2024 Karl Ducta. All rights reserved.</p>
+    <footer class="py-8 border-t border-gray-900">
+        <div class="max-w-6xl mx-auto px-6 text-center text-gray-500 text-sm">
+            © 2024 KARL DUCTA. ALL RIGHTS RESERVED.
+        </div>
     </footer>
 
+    <script>
+        feather.replace();
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
 </body>
 
 </html>

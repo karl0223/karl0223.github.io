@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karl Ducta - Projects</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #000000;
+        }
+
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 1px solid #222;
+        }
+    </style>
+</head>
+
+<body class="text-white">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 py-6 flex justify-between items-center">
+            <a href="index.html" class="text-xl font-bold">KARL DUCTA</a>
+            <div class="flex items-center space-x-8 text-sm">
+                <a href="index.html#about" class="hover:text-gray-400 transition">ABOUT</a>
+                <a href="index.html#skills" class="hover:text-gray-400 transition">SKILLS</a>
+                <a href="projects.html" class="hover:text-gray-400 transition">PROJECTS</a>
+                <a href="index.html#contact" class="hover:text-gray-400 transition">CONTACT</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-6xl md:text-8xl font-black mb-6 tracking-tight">
+                PROJECTS
+            </h1>
+            <p class="text-xl text-gray-400 max-w-3xl">
+                A collection of my work showcasing expertise in modern web development
+            </p>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="px-6 pb-20">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project 1: Staycation Oasis -->
+                <div class="border border-gray-800 hover-scale">
+                    <div class="aspect-video bg-white"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Staycation Oasis</h3>
+                        <p class="text-gray-400 mb-4">A React project that utilizes React Query for efficient data
+                            management and state synchronization.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs border border-gray-800 px-3 py-1">REACT</span>
+                            <span class="text-xs border border-gray-800 px-3 py-1">REACT QUERY</span>
+                        </div>
+                        <div class="flex space-x-6 text-sm">
+                            <a href="https://github.com/karl0223/the-wild-oasis" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="github" class="w-4 h-4 mr-2"></i>
+                                CODE
+                            </a>
+                            <a href="https://staycation-oasis.netlify.app" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="external-link" class="w-4 h-4 mr-2"></i>
+                                LIVE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Chat App -->
+                <div class="border border-gray-800 hover-scale">
+                    <div class="aspect-video bg-white"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Chat App</h3>
+                        <p class="text-gray-400 mb-4">A simple real-time chat application created using Node.js and
+                            Socket.io for instant messaging.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs border border-gray-800 px-3 py-1">NODE.JS</span>
+                            <span class="text-xs border border-gray-800 px-3 py-1">SOCKET.IO</span>
+                        </div>
+                        <div class="flex space-x-6 text-sm">
+                            <a href="https://github.com/karl0223/node-chat-app" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="github" class="w-4 h-4 mr-2"></i>
+                                CODE
+                            </a>
+                            <a href="https://node-chat-app-zjki.onrender.com" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="external-link" class="w-4 h-4 mr-2"></i>
+                                LIVE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Blog Website -->
+                <div class="border border-gray-800 hover-scale">
+                    <div class="aspect-video bg-white"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Blog Website</h3>
+                        <p class="text-gray-400 mb-4">A simple blog website created using Flask framework with full CRUD
+                            functionality.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs border border-gray-800 px-3 py-1">FLASK</span>
+                            <span class="text-xs border border-gray-800 px-3 py-1">PYTHON</span>
+                        </div>
+                        <div class="flex space-x-6 text-sm">
+                            <a href="https://github.com/karl0223/karl-blog" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="github" class="w-4 h-4 mr-2"></i>
+                                CODE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Watched Movies -->
+                <div class="border border-gray-800 hover-scale">
+                    <div class="aspect-video bg-white"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Watched Movies</h3>
+                        <p class="text-gray-400 mb-4">A React project that uses state hooks to manage and track your
+                            watched movies collection.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs border border-gray-800 px-3 py-1">REACT</span>
+                            <span class="text-xs border border-gray-800 px-3 py-1">HOOKS</span>
+                        </div>
+                        <div class="flex space-x-6 text-sm">
+                            <a href="https://github.com/karl0223/WatchedMovie-React" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="github" class="w-4 h-4 mr-2"></i>
+                                CODE
+                            </a>
+                            <a href="https://karl-watched-movies.netlify.app/" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="external-link" class="w-4 h-4 mr-2"></i>
+                                LIVE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: React Quiz App -->
+                <div class="border border-gray-800 hover-scale">
+                    <div class="aspect-video bg-white"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">React Quiz App</h3>
+                        <p class="text-gray-400 mb-4">A React project that uses useReducer hooks for complex state
+                            management and quiz logic.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs border border-gray-800 px-3 py-1">REACT</span>
+                            <span class="text-xs border border-gray-800 px-3 py-1">USEREDUCER</span>
+                        </div>
+                        <div class="flex space-x-6 text-sm">
+                            <a href="https://github.com/karl0223/react-quiz" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="github" class="w-4 h-4 mr-2"></i>
+                                CODE
+                            </a>
+                            <a href="https://karl-react-quiz-app.netlify.app/" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="external-link" class="w-4 h-4 mr-2"></i>
+                                LIVE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: Pizza Parlor App -->
+                <div class="border border-gray-800 hover-scale">
+                    <div class="aspect-video bg-white"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Pizza Parlor App</h3>
+                        <p class="text-gray-400 mb-4">A React project that utilizes the Redux toolkit for global state
+                            management in an e-commerce app.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs border border-gray-800 px-3 py-1">REACT</span>
+                            <span class="text-xs border border-gray-800 px-3 py-1">REDUX TOOLKIT</span>
+                        </div>
+                        <div class="flex space-x-6 text-sm">
+                            <a href="https://github.com/karl0223/fast-react-pizza" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="github" class="w-4 h-4 mr-2"></i>
+                                CODE
+                            </a>
+                            <a href="https://react-pizza-parlor.netlify.app/" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="external-link" class="w-4 h-4 mr-2"></i>
+                                LIVE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 7: React Bank App -->
+                <div class="border border-gray-800 hover-scale">
+                    <div class="aspect-video bg-white"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">The React Bank App</h3>
+                        <p class="text-gray-400 mb-4">A React project that utilizes Redux for managing complex banking
+                            application state.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs border border-gray-800 px-3 py-1">REACT</span>
+                            <span class="text-xs border border-gray-800 px-3 py-1">REDUX</span>
+                        </div>
+                        <div class="flex space-x-6 text-sm">
+                            <a href="https://github.com/karl0223/redux-intro" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="github" class="w-4 h-4 mr-2"></i>
+                                CODE
+                            </a>
+                            <a href="https://the-react-bank-app.netlify.app/" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="external-link" class="w-4 h-4 mr-2"></i>
+                                LIVE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 8: Worldwise -->
+                <div class="border border-gray-800 hover-scale">
+                    <div class="aspect-video bg-white"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Worldwise - Travel Map</h3>
+                        <p class="text-gray-400 mb-4">A React project that utilizes the Context API for managing global
+                            state in a travel tracking app.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs border border-gray-800 px-3 py-1">REACT</span>
+                            <span class="text-xs border border-gray-800 px-3 py-1">CONTEXT API</span>
+                        </div>
+                        <div class="flex space-x-6 text-sm">
+                            <a href="https://github.com/karl0223/worldwise" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="github" class="w-4 h-4 mr-2"></i>
+                                CODE
+                            </a>
+                            <a href="https://karl-worldwise.netlify.app/" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="external-link" class="w-4 h-4 mr-2"></i>
+                                LIVE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 9: Pizza Menu -->
+                <div class="border border-gray-800 hover-scale">
+                    <div class="aspect-video bg-white"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Pizza Menu</h3>
+                        <p class="text-gray-400 mb-4">A simple Pizza Menu app with React showcasing component
+                            composition and props.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs border border-gray-800 px-3 py-1">REACT</span>
+                            <span class="text-xs border border-gray-800 px-3 py-1">COMPONENTS</span>
+                        </div>
+                        <div class="flex space-x-6 text-sm">
+                            <a href="https://github.com/karl0223/pizza-menu" target="_blank"
+                                class="hover:text-gray-400 transition flex items-center">
+                                <i data-feather="github" class="w-4 h-4 mr-2"></i>
+                                CODE
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Back to Home -->
+            <div class="text-center mt-16">
+                <a href="index.html"
+                    class="inline-flex items-center border border-white px-8 py-4 hover:bg-white hover:text-black transition font-semibold">
+                    <i data-feather="arrow-left" class="mr-3 w-5 h-5"></i>
+                    BACK TO HOME
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-900">
+        <div class="max-w-6xl mx-auto px-6 text-center text-gray-500 text-sm">
+            © 2024 KARL DUCTA. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <script>
+        feather.replace();
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>
